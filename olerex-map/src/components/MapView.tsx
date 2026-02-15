@@ -23,18 +23,20 @@ L.Icon.Default.mergeOptions({
 });
 
 /* ──────────── tile layers ──────────── */
+const MAPTILER_KEY = process.env.NEXT_PUBLIC_MAPTILER_KEY || 'get_your_key_at_maptiler.com';
+
 const TILE_LAYERS: Record<string, { url: string; attribution: string; label: string }> = {
-    osm: {
-        label: 'Tavaline (OSM)',
-        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    maptiler_light: {
+        label: 'Light (MapTiler)',
+        url: `https://api.maptiler.com/maps/dataviz-light/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`,
         attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            '&copy; <a href="https://www.maptiler.com/copyright">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     },
-    osmfr: {
-        label: 'OSM France',
-        url: 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
+    maptiler_streets: {
+        label: 'Streets (MapTiler)',
+        url: `https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`,
         attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            '&copy; <a href="https://www.maptiler.com/copyright">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     },
 };
 
@@ -87,7 +89,7 @@ function FitBounds({ locations }: { locations: Location[] }) {
 
 /* ──────────── main component ──────────── */
 export default function MapView({ locations, selectedLocationId, onSelectLocation }: MapViewProps) {
-    const [tileKey, setTileKey] = useState<string>('osm');
+    const [tileKey, setTileKey] = useState<string>('maptiler_light');
     const tile = TILE_LAYERS[tileKey];
 
     return (
